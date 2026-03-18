@@ -8221,7 +8221,7 @@ export class PdfiumNative implements IPdfiumExecutor {
     clipView.set([0, 0, wDev, hDev]);
 
     // Rendering flags: swap byte order to present RGBA to JS; include LCD_TEXT and ANNOT if asked
-    let flags = RenderFlag.REVERSE_BYTE_ORDER;
+    let flags = RenderFlag.REVERSE_BYTE_ORDER | RenderFlag.LCD_TEXT | RenderFlag.PRINTING;
     if (options?.withAnnotations ?? false) flags |= RenderFlag.ANNOT;
 
     try {
