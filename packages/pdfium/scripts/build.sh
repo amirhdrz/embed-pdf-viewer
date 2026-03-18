@@ -46,6 +46,16 @@ cp -f "$PDFIUM/build/patch/build/config/BUILDCONFIG.gn" \
 cp -f "$PDFIUM/build/patch/build/toolchain/wasm/BUILD.gn" \
       "$SRC/build/toolchain/wasm/BUILD.gn"
 
+# Enable FreeType LCD subpixel rendering for sharper text
+FTOPTION="$SRC/third_party/freetype/include/freetype-custom-config/ftoption.h"
+if [ -f "$FTOPTION" ]; then
+  if grep -q '/\*.*FT_CONFIG_OPTION_SUBPIXEL_RENDERING' "$FTOPTION"; then
+    sed -i 's|/\*\s*#define FT_CONFIG_OPTION_SUBPIXEL_RENDERING\s*\*/|#define FT_CONFIG_OPTION_SUBPIXEL_RENDERING|' "$FTOPTION"
+  elif ! grep -q 'FT_CONFIG_OPTION_SUBPIXEL_RENDERING' "$FTOPTION"; then
+    echo '#define FT_CONFIG_OPTION_SUBPIXEL_RENDERING' >> "$FTOPTION"
+  fi
+fi
+
 ###############################################################################
 # helper – same exporter as in dev.sh
 ###############################################################################
